@@ -5,5 +5,5 @@
 from frappe.tests.utils import FrappeTestCase
 
 
-class TestFundSummary(FrappeTestCase):
+class TestCarryAllocation(FrappeTestCase):
 	pass

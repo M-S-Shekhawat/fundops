@@ -1,0 +1,61 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-08-04 21:26:14.069209",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "investor",
+  "gross_amount",
+  "withholding_tax",
+  "net_amount"
+ ],
+ "fields": [
+  {
+   "description": "Who this line pays\n",
+   "fieldname": "investor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Investor",
+   "options": "Investor",
+   "reqd": 1
+  },
+  {
+   "description": "Amount before withholding\n",
+   "fieldname": "gross_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Gross Amount"
+  },
+  {
+   "description": "Tax withheld, if applicable\n",
+   "fieldname": "withholding_tax",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Withholding Tax"
+  },
+  {
+   "description": "gross_amount \u2212 withholding_tax\n",
+   "fieldname": "net_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Net Amount"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-08-04 21:30:47.448943",
+ "modified_by": "Administrator",
+ "module": "FundOps Management",
+ "name": "Distribution Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

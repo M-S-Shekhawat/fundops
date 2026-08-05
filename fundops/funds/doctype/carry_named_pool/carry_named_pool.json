@@ -1,0 +1,41 @@
+{
+ "actions": [],
+ "creation": "2026-08-05 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "pool",
+  "type"
+ ],
+ "fields": [
+  {
+   "fieldname": "pool",
+   "fieldtype": "Link",
+   "options": "Investor",
+   "label": "Pool",
+   "in_list_view": 1,
+   "reqd": 1,
+   "description": "An Investor record with Investor Type = Pool."
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "options": "Named pool\nGeneral pool",
+   "default": "Named pool",
+   "label": "Type",
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-08-05 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Funds",
+ "name": "Carry Named Pool",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

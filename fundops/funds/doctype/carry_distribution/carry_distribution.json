@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "CD-.YYYY.-.#####",
+ "creation": "2026-08-04 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "fund",
+  "fund_name",
+  "column_break_1",
+  "date",
+  "stream_type",
+  "deal",
+  "column_break_2",
+  "status",
+  "total_amount",
+  "allocated_amount",
+  "unallocated_amount",
+  "total_net",
+  "total_lines",
+  "section_break_lines",
+  "lines",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "fund",
+   "fieldtype": "Link",
+   "options": "Fund Summary",
+   "in_list_view": 1,
+   "label": "Fund",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fund_name",
+   "fieldtype": "Data",
+   "label": "Fund Name",
+   "fetch_from": "fund.fund_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "stream_type",
+   "fieldtype": "Select",
+   "options": "Fund\nDeal",
+   "default": "Fund",
+   "in_list_view": 1,
+   "label": "Stream Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "deal",
+   "fieldtype": "Link",
+   "options": "Deal",
+   "label": "Deal",
+   "depends_on": "eval:doc.stream_type==\"Deal\"",
+   "mandatory_depends_on": "eval:doc.stream_type==\"Deal\""
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Draft\nPosted",
+   "default": "Draft",
+   "in_list_view": 1,
+   "label": "Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Amount",
+   "reqd": 1,
+   "description": "The full amount authorized for this distribution event. Set when the distribution is created (from the 'Total amount' field in the New distribution dialog) - NOT recalculated from Lines, since Lines may not add up to 100% of a stream (see Unallocated / GP Retained)."
+  },
+  {
+   "fieldname": "allocated_amount",
+   "fieldtype": "Currency",
+   "label": "Allocated (Lines)",
+   "read_only": 1,
+   "description": "Auto-calculated: sum of the Amount column in Lines below - what's actually being paid out to participants."
+  },
+  {
+   "fieldname": "unallocated_amount",
+   "fieldtype": "Currency",
+   "label": "Unallocated / GP Retained",
+   "read_only": 1,
+   "description": "Auto-calculated: Total Amount minus Allocated (Lines) - the part of this distribution not assigned to any participant."
+  },
+  {
+   "fieldname": "total_net",
+   "fieldtype": "Currency",
+   "label": "Total Net",
+   "read_only": 1,
+   "description": "Auto-calculated: sum of the line Net amounts. This is what posts to Paid ITD."
+  },
+  {
+   "fieldname": "total_lines",
+   "fieldtype": "Int",
+   "label": "Total Lines",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_lines",
+   "fieldtype": "Section Break",
+   "label": "Lines"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "options": "Carry Distribution Line",
+   "label": "Lines"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-04 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Funds",
+ "name": "Carry Distribution",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

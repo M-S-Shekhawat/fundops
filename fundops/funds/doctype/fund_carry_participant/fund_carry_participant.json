@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "creation": "2026-08-02 20:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "participant",
+  "status",
+  "column_break_1",
+  "percent_vested",
+  "entitled_itd",
+  "vested_entitled",
+  "realised",
+  "at_risk",
+  "paid_itd",
+  "remaining"
+ ],
+ "fields": [
+  {
+   "fieldname": "participant",
+   "fieldtype": "Link",
+   "options": "Investor",
+   "in_list_view": 1,
+   "label": "Participant",
+   "reqd": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Employee\nPool",
+   "default": "Employee",
+   "columns": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "percent_vested",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "% vested",
+   "default": "100",
+   "columns": 1
+  },
+  {
+   "fieldname": "entitled_itd",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Entitled ITD",
+   "columns": 2
+  },
+  {
+   "fieldname": "vested_entitled",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Vested entitled",
+   "columns": 2
+  },
+  {
+   "fieldname": "realised",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Realised",
+   "columns": 2
+  },
+  {
+   "fieldname": "at_risk",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "At risk",
+   "read_only": 1,
+   "columns": 2,
+   "description": "Auto-calculated: Vested entitled - Realised"
+  },
+  {
+   "fieldname": "paid_itd",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Paid ITD",
+   "columns": 2
+  },
+  {
+   "fieldname": "remaining",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Remaining",
+   "read_only": 1,
+   "columns": 2,
+   "description": "Auto-calculated: Entitled ITD - Paid ITD",
+   "bold": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-08-02 20:11:21.305358",
+ "modified_by": "Administrator",
+ "module": "Funds",
+ "name": "Fund Carry Participant",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

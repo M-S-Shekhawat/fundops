@@ -1,0 +1,76 @@
+{
+ "actions": [],
+ "creation": "2026-08-04 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "participant",
+  "auto_split",
+  "amount",
+  "wht",
+  "net_amount",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "participant",
+   "fieldtype": "Link",
+   "options": "Investor",
+   "in_list_view": 1,
+   "label": "Participant",
+   "reqd": 1
+  },
+  {
+   "fieldname": "auto_split",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Auto split",
+   "read_only": 1,
+   "description": "What the proportional split (by current Carry allocation %) suggested - kept for reference even after Amount is overridden."
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "reqd": 1,
+   "description": "Gross amount for this participant. Defaults to Auto split, editable."
+  },
+  {
+   "fieldname": "wht",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "WHT",
+   "default": "0",
+   "description": "Withholding tax deducted from Amount."
+  },
+  {
+   "fieldname": "net_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Net",
+   "read_only": 1,
+   "bold": 1,
+   "description": "Auto-calculated: Amount - WHT. This is what actually posts to Paid ITD."
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-08-04 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Funds",
+ "name": "Carry Distribution Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

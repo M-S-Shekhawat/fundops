@@ -1,0 +1,81 @@
+{
+ "actions": [],
+ "creation": "2026-08-04 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "date",
+  "stream_type",
+  "deal",
+  "column_break_1",
+  "realised",
+  "unrealised",
+  "total_ci"
+ ],
+ "fields": [
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "stream_type",
+   "fieldtype": "Select",
+   "options": "Fund\nDeal",
+   "default": "Fund",
+   "in_list_view": 1,
+   "label": "Stream Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "deal",
+   "fieldtype": "Link",
+   "options": "Deal",
+   "label": "Deal",
+   "depends_on": "eval:doc.stream_type==\"Deal\"",
+   "mandatory_depends_on": "eval:doc.stream_type==\"Deal\""
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "realised",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Realised",
+   "default": "0"
+  },
+  {
+   "fieldname": "unrealised",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Unrealised",
+   "default": "0"
+  },
+  {
+   "fieldname": "total_ci",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total CI",
+   "read_only": 1,
+   "bold": 1,
+   "description": "Auto-calculated: Realised + Unrealised"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-08-04 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Funds",
+ "name": "Carry Pool Valuation",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

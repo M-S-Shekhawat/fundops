@@ -1,0 +1,219 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-08-02 19:59:59.803529",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "fund_name",
+  "column_break_tiyn",
+  "fund_type",
+  "section_break_carry_setup",
+  "carry_vehicle_type",
+  "fund_currency",
+  "carry_streams",
+  "vesting_rule_display",
+  "column_break_cs1",
+  "parent_fund",
+  "first_investment_date",
+  "escrow_applicable",
+  "section_break_named_pools",
+  "carry_named_pools",
+  "carry_tab",
+  "carry_dashboard_html",
+  "carry_allocations",
+  "carry_allocation_html",
+  "carry_pool_valuations",
+  "carry_pool_html",
+  "vesting_basis",
+  "vesting_start_date",
+  "vesting_duration_months",
+  "carry_vesting_html",
+  "carry_distributions_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "fund_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Fund Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_tiyn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fund_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Fund type",
+   "options": "Master Fund\nFeeder Fund",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_carry_setup",
+   "fieldtype": "Section Break",
+   "label": "Carry setup"
+  },
+  {
+   "fieldname": "carry_vehicle_type",
+   "fieldtype": "Select",
+   "label": "Carry Vehicle Type",
+   "options": "Master\nFeeder\nSPV",
+   "default": "Master"
+  },
+  {
+   "fieldname": "fund_currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "label": "Fund Currency"
+  },
+  {
+   "fieldname": "carry_streams",
+   "fieldtype": "Select",
+   "label": "Carry Streams",
+   "options": "Fund\nDeal\nFund + Deal",
+   "default": "Fund + Deal"
+  },
+  {
+   "fieldname": "vesting_rule_display",
+   "fieldtype": "Data",
+   "label": "Vesting Rule",
+   "read_only": 1,
+   "description": "Auto-filled from the vesting rule set on the Carry tab's 'Fund vesting schedule' panel - edit it there, not here."
+  },
+  {
+   "fieldname": "column_break_cs1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "parent_fund",
+   "fieldtype": "Link",
+   "options": "Fund Summary",
+   "label": "Parent Fund",
+   "depends_on": "eval:doc.carry_vehicle_type==\"Feeder\"",
+   "description": "Only relevant when Carry Vehicle Type = Feeder - the master fund this feeder rolls up into."
+  },
+  {
+   "fieldname": "first_investment_date",
+   "fieldtype": "Date",
+   "label": "First Investment Date"
+  },
+  {
+   "fieldname": "escrow_applicable",
+   "fieldtype": "Select",
+   "label": "Escrow Applicable",
+   "options": "No\nYes",
+   "default": "No"
+  },
+  {
+   "fieldname": "section_break_named_pools",
+   "fieldtype": "Section Break",
+   "label": "Named pools"
+  },
+  {
+   "fieldname": "carry_named_pools",
+   "fieldtype": "Table",
+   "label": "Named Pools",
+   "options": "Carry Named Pool",
+   "description": "This fund's pool Investors (Investor Type = Pool). Add a row and pick/create the Investor - same pool records used by 'Award from pool' on the Carry tab."
+  },
+  {
+   "fieldname": "carry_tab",
+   "fieldtype": "Tab Break",
+   "label": "Carry"
+  },
+  {
+   "fieldname": "carry_dashboard_html",
+   "fieldtype": "HTML",
+   "label": "Carry Dashboard",
+   "description": "Carry administration - a COMPUTED, READ-ONLY roll-up. Nothing is stored here: it's derived live, as of the panel's (unsaved, client-side only) 'As of' date, from Carry allocation (%), Carry pool valuations ($), Fund vesting schedule (% vested), and posted Carry Distribution documents (Paid ITD)."
+  },
+  {
+   "fieldname": "carry_allocations",
+   "fieldtype": "Table",
+   "label": "Carry allocation",
+   "options": "Carry Allocation",
+   "hidden": 1,
+   "description": "Data store for the Carry allocation table. Edit rows via 'Add' / 'Award from pool', or by clicking a participant's name in the panel."
+  },
+  {
+   "fieldname": "carry_allocation_html",
+   "fieldtype": "HTML",
+   "label": "Carry Allocation Dashboard"
+  },
+  {
+   "fieldname": "carry_pool_valuations",
+   "fieldtype": "Table",
+   "label": "Carry pool valuations",
+   "options": "Carry Pool Valuation",
+   "hidden": 1,
+   "description": "Data store for the Carry pool table. Edit rows via 'Add' or by clicking a date in the panel. The latest row per stream feeds Carry administration's computed 'Total carried interest' and Entitled ITD figures."
+  },
+  {
+   "fieldname": "carry_pool_html",
+   "fieldtype": "HTML",
+   "label": "Carry Pool Dashboard"
+  },
+  {
+   "fieldname": "vesting_basis",
+   "fieldtype": "Select",
+   "label": "Vesting Basis",
+   "options": "Rule (client default)\nCustom schedule",
+   "default": "Rule (client default)",
+   "hidden": 1
+  },
+  {
+   "fieldname": "vesting_start_date",
+   "fieldtype": "Date",
+   "label": "Vesting Start (first quarter-end)",
+   "hidden": 1
+  },
+  {
+   "fieldname": "vesting_duration_months",
+   "fieldtype": "Int",
+   "label": "Vesting Duration (months)",
+   "default": "60",
+   "hidden": 1
+  },
+  {
+   "fieldname": "carry_vesting_html",
+   "fieldtype": "HTML",
+   "label": "Fund Vesting Schedule Dashboard"
+  },
+  {
+   "fieldname": "carry_distributions_html",
+   "fieldtype": "HTML",
+   "label": "Carry Distributions Dashboard",
+   "description": "Lists Carry Distribution documents linked to this fund - not stored here, queried live."
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-02 20:11:21.305358",
+ "modified_by": "Administrator",
+ "module": "Funds",
+ "name": "Fund Summary",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

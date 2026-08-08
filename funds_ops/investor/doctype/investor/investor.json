@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "Investor-.####",
+ "creation": "2026-08-07 10:58:33.115925",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "investor_name",
+  "investor_type",
+  "employee_id",
+  "joining_date_drives_vesting",
+  "level",
+  "status",
+  "leaver_treatment"
+ ],
+ "fields": [
+  {
+   "fieldname": "investor_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Investor Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "investor_type",
+   "fieldtype": "Select",
+   "label": "Investor Type",
+   "options": "GP\nLP\nPool"
+  },
+  {
+   "fieldname": "employee_id",
+   "fieldtype": "Data",
+   "label": "Employee ID"
+  },
+  {
+   "fieldname": "joining_date_drives_vesting",
+   "fieldtype": "Date",
+   "label": "Joining Date (drives vesting)"
+  },
+  {
+   "fieldname": "level",
+   "fieldtype": "Select",
+   "label": "Level",
+   "options": "Managing Partner\nPartner\nPrincipal\nVice President\nAssociate\nAnalyst"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Employee\nLeaver"
+  },
+  {
+   "fieldname": "leaver_treatment",
+   "fieldtype": "Select",
+   "label": "Leaver Treatment",
+   "options": "Descriptive only (D1)\nGood leaver - full vesting (D2)\nBad leaver - forfeit unvested (D3)"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Pool Member",
+   "link_fieldname": "pool"
+  }
+ ],
+ "modified": "2026-08-07 14:45:24.180111",
+ "modified_by": "Administrator",
+ "module": "Investor",
+ "name": "Investor",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "investor_name"
+}

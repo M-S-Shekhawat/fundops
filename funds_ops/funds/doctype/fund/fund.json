@@ -1,0 +1,135 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "Fund-.####",
+ "creation": "2026-08-07 11:10:09.113873",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "fund_name",
+  "fund_type",
+  "carry_vehicle_type",
+  "fund_currency",
+  "carry_streams",
+  "parent_fund",
+  "first_investment_date",
+  "escrow_applicable",
+  "carry_tab",
+  "carry_administration",
+  "carry_allocation",
+  "carry_pool_valuation",
+  "fund_vesting_schedule",
+  "carry_distributions"
+ ],
+ "fields": [
+  {
+   "fieldname": "fund_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Fund Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fund_type",
+   "fieldtype": "Select",
+   "label": "Fund Type",
+   "options": "Master Fund\nFeeder Fund"
+  },
+  {
+   "fieldname": "carry_vehicle_type",
+   "fieldtype": "Select",
+   "label": "Carry Vehicle Type",
+   "options": "Master\nFeeder\nSPV"
+  },
+  {
+   "fieldname": "fund_currency",
+   "fieldtype": "Link",
+   "label": "Fund Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "carry_streams",
+   "fieldtype": "Select",
+   "label": "Carry Streams",
+   "options": "Fund\nPortfolio Company\nFund + Portfolio Company"
+  },
+  {
+   "fieldname": "parent_fund",
+   "fieldtype": "Link",
+   "label": "Parent Fund",
+   "options": "Fund"
+  },
+  {
+   "fieldname": "first_investment_date",
+   "fieldtype": "Date",
+   "label": "First Investment Date"
+  },
+  {
+   "default": "No",
+   "fieldname": "escrow_applicable",
+   "fieldtype": "Select",
+   "label": "Escrow Applicable",
+   "options": "No\nYes"
+  },
+  {
+   "fieldname": "carry_tab",
+   "fieldtype": "Tab Break",
+   "label": "Carry"
+  },
+  {
+   "fieldname": "carry_administration",
+   "fieldtype": "HTML",
+   "label": "Carry Administration"
+  },
+  {
+   "fieldname": "carry_allocation",
+   "fieldtype": "HTML",
+   "label": "Carry Allocation"
+  },
+  {
+   "fieldname": "carry_pool_valuation",
+   "fieldtype": "HTML",
+   "label": "Carry Pool Valuation"
+  },
+  {
+   "fieldname": "fund_vesting_schedule",
+   "fieldtype": "HTML",
+   "label": "Fund Vesting Schedule"
+  },
+  {
+   "fieldname": "carry_distributions",
+   "fieldtype": "HTML",
+   "label": "Carry Distributions"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-07 14:43:20.679112",
+ "modified_by": "Administrator",
+ "module": "Funds",
+ "name": "Fund",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "fund_name"
+}
